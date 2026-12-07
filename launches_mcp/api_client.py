@@ -9,7 +9,7 @@ write path. Each launch stays a source record: the declared source maps it
 onto the medulla geospatial-v1 :SpaceLaunchEvent class through its
 `ontology_class` hint (CONN-LAUNCHES-MCP-R002), and the `net` the source
 states materializes as `occurredAt` at certification time — never as a
-declared field. The connector never re-declares a domain class.
+declared field. The connector never redeclares a domain class.
 
 The catalog's detailed documents may carry crew listings; the connector
 declares no field over them and never maps a person (CONN-LAUNCHES-MCP-R004).
@@ -32,7 +32,7 @@ MODE = "detailed"
 def _check_limit(limit: int) -> None:
     """The limit guard: a whole number in 1..100, no fractions, no bools."""
     if isinstance(limit, bool) or not isinstance(limit, int):
-        raise ValueError("limit must be a whole number of launches")
+        raise TypeError("limit must be a whole number of launches")
     if not 1 <= limit <= MAX_LIMIT:
         raise ValueError(f"limit {limit} is outside [1, {MAX_LIMIT}]")
 
@@ -62,4 +62,7 @@ class Api:
     def _read(self, path: str, limit: int) -> dict[str, Any]:
         _check_limit(limit)
         document = self._http.get(path, params={"mode": MODE, "limit": limit}).json()
-        return {"count": document.get("count"), "results": document.get("results") or []}
+        return {
+            "count": document.get("count"),
+            "results": document.get("results") or [],
+        }

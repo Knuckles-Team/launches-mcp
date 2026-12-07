@@ -65,12 +65,15 @@ def test_the_latest_read_calls_the_previous_endpoint() -> None:
 
 # spec: CONN-LAUNCHES-MCP-R001
 @pytest.mark.spec("CONN-LAUNCHES-MCP-R001")
-@pytest.mark.parametrize("limit", [0, -1, 101, 2.5])
-def test_a_bad_limit_refuses(limit: object) -> None:
+@pytest.mark.parametrize(
+    ("limit", "error"),
+    [(0, ValueError), (-1, ValueError), (101, ValueError), (2.5, TypeError)],
+)
+def test_a_bad_limit_refuses(limit: object, error: type[Exception]) -> None:
     http = MagicMock()
     api = Api(http)
 
-    with pytest.raises(ValueError):
+    with pytest.raises(error):
         api.get_upcoming_launches(limit=limit)  # type: ignore[arg-type]
     http.get.assert_not_called()
 
@@ -102,7 +105,7 @@ def test_the_ontology_declares_only_sync_bookkeeping() -> None:
         ":SpaceObject a",
         ":Person a",
     ):
-        assert domain_class not in body, f"the connector re-declares {domain_class}"
+        assert domain_class not in body, f"the connector redeclares {domain_class}"
 
 
 # spec: CONN-LAUNCHES-MCP-R004
