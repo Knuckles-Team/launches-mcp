@@ -3,7 +3,7 @@
 The launch stream maps onto the medulla geospatial-v1 vocabulary: each launch
 becomes one :SpaceLaunchEvent (MEDULLA-GEOSPATIAL-R001; the mapping
 contract's rule 4 "events happened at places") through the `ontology_class`
-hint, never by re-declaring the class here. The mapping declares no fields:
+hint, never by redeclaring the class here. The mapping declares no fields:
 the `net` the source states materializes as `occurredAt` at certification
 time, and the source's edge is never a declared field. The Space Devs' terms
 (data may be used and shared in any form; avoid forwarding it without added

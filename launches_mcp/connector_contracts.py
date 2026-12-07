@@ -74,4 +74,6 @@ LOCATIONS = (
         federation_key="id",
     ),
 )
-ROLES = (BusinessRole("steward", tasks=("read-upcoming-launches", "read-latest-launches")),)
+ROLES = (
+    BusinessRole("steward", tasks=("read-upcoming-launches", "read-latest-launches")),
+)

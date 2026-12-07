@@ -17,6 +17,6 @@ encourage — but do not require — attribution.
 Each launch becomes one `SpaceLaunchEvent` fact of the medulla
 geospatial-v1 vocabulary through the declared source mapping, with the `net`
 the source states materializing as `occurredAt` at certification time — the
-connector never re-declares a domain class, models launch events (never
+connector never redeclares a domain class, models launch events (never
 people: crew listings are not part of the surface), and holds no retention
 code of its own. See `specs/launches-mcp/`.

@@ -28,7 +28,7 @@ advance); the connector holds no retention code of its own.
   `specs/geospatial-world-model/contracts/connector-geospatial-mapping.md`
   (MEDULLA-GEOSPATIAL-R001 vocabulary, MEDULLA-GEOSPATIAL-R002 shapes): the
   stream maps onto `:SpaceLaunchEvent` under rule 4 ("events happened at
-  places"); it never re-declares a domain class, and it never maps a person
+  places"); it never redeclares a domain class, and it never maps a person
   (rule 6).
 - Binds the scion-sdk contract `specs/scion-source-ingest/contracts/
   geospatial-live-feed.md` (SCION-SOURCE-INGEST-R018): the source
