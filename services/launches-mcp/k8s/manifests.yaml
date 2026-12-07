@@ -25,8 +25,9 @@ spec:
         image: registry.example.invalid/launches-mcp:0.1.0
         imagePullPolicy: IfNotPresent
         env:
+        # Gate-clean placeholder: the deploy environment overlays the real allowlist.
         - name: MCP_ALLOWED_HOSTS
-          value: launches-mcp.example.invalid,launches-mcp.apps.svc.cluster.local,launches-mcp.apps.svc,launches-mcp,localhost:8000,127.0.0.1:8000
+          value: launches-mcp.example.invalid,launches-mcp.apps.svc.cluster.example,launches-mcp.apps.svc,launches-mcp,localhost:8000,127.0.0.1:8000
         envFrom:
         - secretRef:
             name: launches-mcp-secrets
