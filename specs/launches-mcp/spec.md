@@ -55,3 +55,44 @@ spec owns the Launch Library 2 surface. The geospatial vocabulary this
 connector maps onto is owned by medulla (MEDULLA-GEOSPATIAL); the adapter
 family convention is owned by scion-sdk (SCION-SOURCE-INGEST-R018). This
 spec owns this connector's behavior against those contracts.
+
+## User Scenarios & Testing
+
+### User Story 1 - Read launches (Priority: P1)
+
+An operator reads the upcoming or the latest launch list through a served tool.
+
+**Acceptance Scenarios**:
+
+1. **Given** a limit of 5, **When** the upcoming tool runs, **Then** the reply holds the count and the results of the upcoming list.
+2. **Given** a limit of 5, **When** the latest tool runs, **Then** the reply holds the count and the results of the previous list.
+3. **Given** a limit of 0, 101 or 1.5, **When** either tool runs, **Then** it raises before any request, and the contract names the refusal `BAD_LIMIT`.
+
+### User Story 2 - Ingest launches (Priority: P1)
+
+The SDK sweeps the declared source and lands each launch as a `SpaceLaunchEvent`.
+
+**Acceptance Scenarios**:
+
+1. **Given** the declared source, **When** the SDK loads it, **Then** each launch maps onto `SpaceLaunchEvent` with the launch id as its identity.
+
+### User Story 3 - Events, never people (Priority: P2)
+
+A reviewer checks that no declaration models a person.
+
+**Acceptance Scenarios**:
+
+1. **Given** the sources, locations and ontology, **When** the check runs, **Then** none names a person class or field.
+
+### Edge Cases
+
+- A limit of 1 or 100 passes the guard.
+- A boolean or fractional limit raises a TypeError.
+- A document with no `results` key yields an empty list, not an error.
+- A detailed document that lists a crew yields no person field, because the source declares none.
+
+## Assumptions
+
+- The feed stays a public document that needs no credential for the anonymous tier.
+- The geospatial vocabulary stays owned by medulla and the sweep lifecycle by the SDK.
+- The feed publishes the launch time at `net`, which the engine reads at certification time.
