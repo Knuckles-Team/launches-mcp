@@ -1,0 +1,35 @@
+@prefix : <https://knuckles-team.github.io/ontology/connector/launches#> .
+@prefix core: <https://knuckles-team.github.io/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# launches-mcp ontology — this connector's OWN admin/lifecycle record.
+# It does NOT redeclare the geospatial domain classes: the launch stream maps
+# onto medulla's geospatial-v1 :SpaceLaunchEvent class (geospatial-v1.ttl,
+# MEDULLA-GEOSPATIAL-R001; the mapping contract's rule 4 "events happened at
+# places") through `launches_mcp.connector_sources`'s `ontology_class` hint —
+# never by duplicating the class here. See CONN-LAUNCHES-MCP-R003 and the
+# binding contracts: medulla
+# specs/geospatial-world-model/contracts/connector-geospatial-mapping.md and
+# scion-sdk specs/scion-source-ingest/contracts/geospatial-live-feed.md.
+#
+# Ethics boundary: this connector models launch events — events, never
+# natural persons: no stream maps onto a person class and no declared record
+# names a natural person as its subject, even where the source catalog's
+# detailed documents carry crew listings (CONN-LAUNCHES-MCP-R004).
+
+:LaunchesSyncRun a owl:Class ;
+    rdfs:subClassOf core:Event ;
+    rdfs:label "Launches Sync Run" ;
+    rdfs:comment "One bounded read of the Launch Library 2 feed: a durable record of the ask and its checkpoint, not the ingested data itself." .
+
+:syncsStream a owl:ObjectProperty ;
+    rdfs:label "syncs stream" ;
+    rdfs:comment "Links a LaunchesSyncRun to the feed stream it swept (an upcoming or latest launch list, bounded by a limit)." ;
+    rdfs:domain :LaunchesSyncRun ;
+    rdfs:range xsd:string .
+
+<https://knuckles-team.github.io/ontology/connector/launches> a owl:Ontology ;
+    rdfs:label "Launches Connector Ontology" ;
+    rdfs:comment "launches-mcp's own sync-lifecycle bookkeeping. The geospatial domain classes each stream lands on are medulla-owned (geospatial-v1); this ontology models only this connector's own admin state, not a second copy of that domain." .
