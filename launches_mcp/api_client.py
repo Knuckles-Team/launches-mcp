@@ -19,6 +19,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from scion_sdk.exceptions import RefusalError
+
 #: The upcoming-launch list: soonest first (GEV's request shape: limit + mode).
 UPCOMING_PATH = "/2.3.0/launches/upcoming/"
 #: The previous-launch list: the latest launches, most recent first.
@@ -34,7 +36,7 @@ def _check_limit(limit: int) -> None:
     if isinstance(limit, bool) or not isinstance(limit, int):
         raise TypeError("limit must be a whole number of launches")
     if not 1 <= limit <= MAX_LIMIT:
-        raise ValueError(f"limit {limit} is outside [1, {MAX_LIMIT}]")
+        raise RefusalError("BAD_LIMIT", f"limit {limit} is outside [1, {MAX_LIMIT}]")
 
 
 class Api:

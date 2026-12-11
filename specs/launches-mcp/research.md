@@ -60,7 +60,7 @@
 
 - D-1: The SDK pages and bounds the ingest read, and the connector adds no paging or retention code.
 - D-2: Licence checks for a use class stay in the engine, and the connector holds no refusal for them.
-- D-3: The connector keeps the contract code as a declared name and raises plain exceptions, because the SDK offers no code mapping.
+- D-3: The connector keeps the contract code as a declared name and raises plain exceptions, because the SDK offers no code mapping. (Superseded by CONN-LAUNCHES-MCP-R005: SDK 0.16 ships `RefusalError`, so the declared refusal now rides the typed-refusal exception and carries its code.)
 - D-4: The cross-repo index check waits for the index, and the note states the rows are checked by name only.
 
 ## SDK refusal mapping

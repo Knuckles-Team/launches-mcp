@@ -7,6 +7,7 @@ from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
+from scion_sdk.exceptions import RefusalError
 
 from launches_mcp.api_client import Api
 from launches_mcp.connector_contracts import LOCATIONS
@@ -66,15 +67,24 @@ def test_the_latest_read_calls_the_previous_endpoint() -> None:
 # spec: CONN-LAUNCHES-MCP-R001
 @pytest.mark.spec("CONN-LAUNCHES-MCP-R001")
 @pytest.mark.parametrize(
-    ("limit", "error"),
-    [(0, ValueError), (-1, ValueError), (101, ValueError), (2.5, TypeError)],
+    ("limit", "error", "reason"),
+    [
+        (0, RefusalError, "BAD_LIMIT"),
+        (-1, RefusalError, "BAD_LIMIT"),
+        (101, RefusalError, "BAD_LIMIT"),
+        (2.5, TypeError, None),
+    ],
 )
-def test_a_bad_limit_refuses(limit: object, error: type[Exception]) -> None:
+def test_a_bad_limit_refuses(
+    limit: object, error: type[Exception], reason: str | None
+) -> None:
     http = MagicMock()
     api = Api(http)
 
-    with pytest.raises(error):
+    with pytest.raises(error) as caught:
         api.get_upcoming_launches(limit=limit)  # type: ignore[arg-type]
+    if reason is not None:
+        assert caught.value.reason == reason
     http.get.assert_not_called()
 
 

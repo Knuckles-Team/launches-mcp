@@ -8,3 +8,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. One task pe
 - [x] T002 [US2] CONN-LAUNCHES-MCP-R002 The declared source maps onto the geospatial SpaceLaunchEvent class.
 - [x] T003 [US2] CONN-LAUNCHES-MCP-R003 The ontology declares lifecycle bookkeeping only.
 - [x] T004 [US3] CONN-LAUNCHES-MCP-R004 The ethics boundary: launch events, never people.
+- [x] T005 [US1] CONN-LAUNCHES-MCP-R005 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
